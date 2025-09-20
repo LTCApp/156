@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الاستخدام - تطبيق مسح الباركود</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.8;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4c51bf;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        h2 {
+            color: #2d3748;
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-bottom: 3px solid #4c51bf;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: #4a5568;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .step-list {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #4c51bf, #667eea);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-left: 1rem;
+        }
+        
+        .demo-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            margin: 1rem 0;
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+        }
+        
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(72, 187, 120, 0.4);
+        }
+        
+        .tech-stack {
+            background: #2d3748;
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .tech-stack h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .warning {
+            background: #fed7d7;
+            border: 1px solid #fc8181;
+            color: #742a2a;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .info {
+            background: #bee3f8;
+            border: 1px solid #4299e1;
+            color: #2a4365;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-qrcode"></i> دليل استخدام تطبيق مسح الباركود</h1>
+        
+        <div class="demo-btn" style="text-align: center; margin: 2rem 0;">
+            <a href="index.html" style="color: white; text-decoration: none; font-size: 1.2rem;">
+                <i class="fas fa-play"></i> تجربة التطبيق الآن
+            </a>
+        </div>
+        
+        <h2>📱 المميزات الرئيسية</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <i class="fas fa-qrcode"></i>
+                <h4>مسح باركود متطور</h4>
+                <p>دعم جميع أنواع الباركود مع مسح فوري وسريع</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-microphone"></i>
+                <h4>إدخال صوتي ذكي</h4>
+                <p>تحويل الصوت إلى نص للكمية باللغة العربية</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-check-circle"></i>
+                <h4>تأكيد مزدوج</h4>
+                <p>مراجعة البيانات قبل الإضافة لضمان الدقة</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h4>محسن للموبايل</h4>
+                <p>مطور خصيصاً للعمل بشكل مثالي على الهواتف الذكية</p>
+            </div>
+        </div>
+        
+        <h2>🚀 طريقة الاستخدام</h2>
+        
+        <h3>1. بدء مسح الباركود</h3>
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>اضغط على "تشغيل الكاميرا"</strong><br>
+                    سيطلب التطبيق إذن الوصول للكاميرا
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>وجه الكاميرا نحو الباركود</strong><br>
+                    تأكد من وجود إضاءة جيدة ووضوح الباركود
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>انتظر المسح التلقائي</strong><br>
+                    سيتم عرض رقم الباركود فور نجاح المسح
+                </div>
+            </div>
+        </div>
+        
+        <h3>2. إدخال الكمية بالصوت</h3>
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>اضغط على زر المايكروفون</strong><br>
+                    سيتحول إلى اللون الأخضر للإشارة للاستماع
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>قل الكمية بوضوح</strong><br>
+                    مثال: "خمسة"، "عشرة"، "عشرون"
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>أو أدخل الكمية يدوياً</strong><br>
+                    يمكنك أيضاً كتابة الرقم في الحقل المخصص
+                </div>
+            </div>
+        </div>
+        
+        <h3>3. تأكيد الإضافة</h3>
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>مراجعة البيانات</strong><br>
+                    تأكد من صحة الباركود والكمية المعروضة
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>اضغط "موافق - إضافة"</strong><br>
+                    لتأكيد إضافة العنصر للقائمة
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>أو اضغط "إلغاء"</strong><br>
+                    للعودة وإعادة المحاولة
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong><i class="fas fa-exclamation-triangle"></i> تنبيه مهم:</strong><br>
+            يجب السماح للتطبيق بالوصول للكاميرا والمايكروفون لكي يعمل بشكل صحيح.
+        </div>
+        
+        <h2>🔧 المتطلبات التقنية</h2>
+        <div class="tech-stack">
+            <h3>المتصفحات المدعومة</h3>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fab fa-chrome"></i><br>
+                    Chrome 60+
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-firefox"></i><br>
+                    Firefox 55+
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-safari"></i><br>
+                    Safari 11+
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-edge"></i><br>
+                    Edge 79+
+                </div>
+            </div>
+        </div>
+        
+        <h2>🎯 نصائح لأفضل أداء</h2>
+        <div class="info">
+            <ul style="margin-right: 1.5rem;">
+                <li><strong>الإضاءة:</strong> تأكد من وجود إضاءة جيدة عند مسح الباركود</li>
+                <li><strong>المسافة:</strong> اقترب أو ابتعد حتى يصبح الباركود واضحاً في الإطار</li>
+                <li><strong>الاستقرار:</strong> حافظ على ثبات الجهاز أثناء المسح</li>
+                <li><strong>الصوت:</strong> تحدث بوضوح وبصوت مسموع عند إدخال الكمية</li>
+                <li><strong>الشبكة:</strong> التطبيق يعمل بدون إنترنت بعد التحميل الأول</li>
+            </ul>
+        </div>
+        
+        <h2>❓ حل المشاكل الشائعة</h2>
+        
+        <h3>الكاميرا لا تعمل</h3>
+        <div class="info">
+            <strong>الحلول:</strong>
+            <ul style="margin-right: 1.5rem;">
+                <li>تأكد من السماح للمتصفح بالوصول للكاميرا</li>
+                <li>أعد تحديث الصفحة</li>
+                <li>تأكد من عدم استخدام الكاميرا في تطبيق آخر</li>
+            </ul>
+        </div>
+        
+        <h3>لا يتم التعرف على الصوت</h3>
+        <div class="info">
+            <strong>الحلول:</strong>
+            <ul style="margin-right: 1.5rem;">
+                <li>تأكد من السماح للمتصفح بالوصول للمايكروفون</li>
+                <li>تحدث بوضوح أكثر</li>
+                <li>استخدم الإدخال اليدوي كبديل</li>
+            </ul>
+        </div>
+        
+        <h3>مشاكل في مسح الباركود</h3>
+        <div class="info">
+            <strong>الحلول:</strong>
+            <ul style="margin-right: 1.5rem;">
+                <li>تأكد من وضوح الباركود ونظافته</li>
+                <li>حسن الإضاءة في المكان</li>
+                <li>جرب زوايا مختلفة للمسح</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="index.html" class="demo-btn">
+                <i class="fas fa-rocket"></i> ابدأ الاستخدام الآن
+            </a>
+        </div>
+        
+        <div style="text-align: center; color: #718096; margin-top: 2rem;">
+            <p><strong>تطوير:</strong> MiniMax Agent</p>
+            <p>جميع الحقوق محفوظة © 2025</p>
+        </div>
+    </div>
+</body>
+</html>

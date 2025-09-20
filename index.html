@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سوق الجملة - جرد</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="تطبيق جرد سوق الجملة - مسح الباركود والإدخال الصوتي">
+    <meta name="theme-color" content="#1a365d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="سوق الجملة - جرد">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="mobile-enhancements.css">
+    
+    <!-- QuaggaJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Modern Header -->
+        <header class="modern-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>سوق الجملة</h1>
+                        <span>نظام الجرد السريع</span>
+                    </div>
+                </div>
+                <div class="stats-badge">
+                    <i class="fas fa-boxes"></i>
+                    <span id="itemCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scanner Section - Always Visible -->
+        <section class="scanner-container">
+            <div id="scannerViewport" class="modern-scanner-viewport">
+                <div class="scanner-overlay">
+                    <div class="scan-line"></div>
+                    <div class="corner corner-top-left"></div>
+                    <div class="corner corner-top-right"></div>
+                    <div class="corner corner-bottom-left"></div>
+                    <div class="corner corner-bottom-right"></div>
+                </div>
+                <div class="scanner-status">
+                    <div class="status-indicator active">
+                        <i class="fas fa-camera"></i>
+                        <span>جاري البحث عن باركود...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voice Input Modal -->
+        <div id="voiceModal" class="voice-modal hidden">
+            <div class="voice-modal-content">
+                <div class="voice-animation">
+                    <div class="pulse-ring"></div>
+                    <div class="voice-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                </div>
+                <h3>قل الكمية بوضوح</h3>
+                <p id="voiceStatus">جاري الاستماع...</p>
+                <div class="detected-quantity">
+                    <span id="detectedQuantity"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products List -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2>
+                    <i class="fas fa-clipboard-list"></i>
+                    قائمة المنتجات
+                </h2>
+                <div class="header-actions">
+                    <button id="exportAll" class="btn btn-export">
+                        <i class="fas fa-download"></i>
+                        تصدير
+                    </button>
+                    <button id="clearAll" class="btn btn-danger">
+                        <i class="fas fa-trash-alt"></i>
+                        حذف الكل
+                    </button>
+                </div>
+            </div>
+            <div id="productsList" class="products-list">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-barcode"></i>
+                    </div>
+                    <h3>لا توجد منتجات</h3>
+                    <p>ابدأ بمسح الباركود لإضافة المنتجات</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modern Toast Container -->
+    <div id="toastContainer" class="modern-toast-container"></div>
+
+    <!-- Confirmation Modals -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">تأكيد العملية</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">هل أنت متأكد من هذه العملية؟</p>
+            </div>
+            <div class="modal-actions">
+                <button id="modalConfirm" class="btn btn-primary">تأكيد</button>
+                <button id="modalCancel" class="btn btn-secondary">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="modern-loading hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

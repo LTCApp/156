@@ -1,0 +1,78 @@
+{
+  "name": "سوق الجملة - جرد",
+  "short_name": "سوق الجملة",
+  "description": "تطبيق احترافي لجرد سوق الجملة مع مسح الباركود والإدخال الصوتي",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a365d",
+  "theme_color": "#1a365d",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/192/3039/3039385.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3039/3039385.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://via.placeholder.com/390x844/1a365d/ffffff?text=سوق+الجملة+جرد",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "واجهة المسح الرئيسية"
+    },
+    {
+      "src": "https://via.placeholder.com/1024x768/1a365d/ffffff?text=سوق+الجملة+جرد",
+      "sizes": "1024x768", 
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "قائمة المنتجات"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مسح جديد",
+      "short_name": "مسح",
+      "description": "بدء مسح باركود جديد",
+      "url": "/?scan=new",
+      "icons": [
+        {
+          "src": "https://cdn-icons-png.flaticon.com/96/2961/2961948.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "قائمة المنتجات",
+      "short_name": "القائمة",
+      "description": "عرض قائمة المنتجات المحفوظة",
+      "url": "/?view=list",
+      "icons": [
+        {
+          "src": "https://cdn-icons-png.flaticon.com/96/3039/3039391.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "features": [
+    "camera",
+    "microphone",
+    "offline-storage",
+    "responsive-design"
+  ]
+}
